@@ -1,0 +1,59 @@
+{
+  "name": "@ajsai47/claude-mem-ai-sdk",
+  "version": "0.1.0",
+  "description": "Vercel AI SDK memory adapter for Claude-Mem over pinned local stdio MCP (claude-mem@17.18.1) or hosted OAuth 2.1 Streamable-HTTP MCP (https://cmem.ai/api/mcp).",
+  "license": "MIT",
+  "homepage": "https://github.com/thedotmack/claude-mem",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ajsai47/claude-mem-ai-sdk.git"
+  },
+  "author": {
+    "name": "ajsai47"
+  },
+  "keywords": [
+    "ai-sdk",
+    "vercel-ai",
+    "claude-mem",
+    "memory",
+    "mcp",
+    "agents"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.15.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "oxlint --no-ignore --deny-warnings src tests",
+    "test": "tsc -p tsconfig.json && node --test dist/tests/*.test.js",
+    "prepublishOnly": "npm run clean && npm run build",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "@ai-sdk/mcp": ">=2.0.0",
+    "ai": ">=6.0.0 <8.0.0"
+  },
+  "devDependencies": {
+    "@ai-sdk/mcp": "^2.0.121",
+    "@types/node": "^22.15.0",
+    "ai": "^7.1.18",
+    "oxlint": "^1.56.0",
+    "typescript": "^5.8.2"
+  }
+}
